@@ -4,21 +4,22 @@ import { About } from "@/components/About";
 import { Projects } from "@/components/Projects";
 import { Skills } from "@/components/Skills";
 import { Education } from "@/components/Education";
-import { Achievements } from "@/components/Achievements";
 import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
+import { getEnrichedProjects } from "@/lib/github";
 
-export default function HomePage() {
+export default async function HomePage() {
+  const { projects, liveSynced } = await getEnrichedProjects();
+
   return (
     <div className="flex min-h-screen flex-col">
       <Navbar />
       <main className="flex-1">
         <Hero />
         <About />
-        <Projects />
+        <Projects projects={projects} liveSynced={liveSynced} />
         <Skills />
         <Education />
-        <Achievements />
         <Contact />
       </main>
       <Footer />
